@@ -47,19 +47,25 @@ class TipView : AppCompatTextView {
 
     private fun init(context: Context?) {
         hideAnim.addListener(object : Animator.AnimatorListener {
-            override fun onAnimationRepeat(animation: Animator?) {
+
+            // FIX: Changed from Animator? to Animator
+            override fun onAnimationRepeat(animation: Animator) {
             }
 
-            override fun onAnimationEnd(animation: Animator?) {
+            // FIX: Changed from Animator? to Animator
+            override fun onAnimationEnd(animation: Animator) {
+                // Since 'this@TipView' is part of the enclosing class, the logic is fine.
                 if (this@TipView.visibility == View.VISIBLE) {
                     this@TipView.visibility = View.GONE
                 }
             }
 
-            override fun onAnimationCancel(animation: Animator?) {
+            // FIX: Changed from Animator? to Animator
+            override fun onAnimationCancel(animation: Animator) {
             }
 
-            override fun onAnimationStart(animation: Animator?) {
+            // FIX: Changed from Animator? to Animator
+            override fun onAnimationStart(animation: Animator) {
             }
         })
     }

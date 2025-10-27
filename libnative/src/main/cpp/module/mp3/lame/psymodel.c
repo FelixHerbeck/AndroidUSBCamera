@@ -144,7 +144,9 @@ blocktype_d[2]        block type to use for previous granule
 # include <config.h>
 #endif
 
-#include <android/legacy_stdlib_inlines.h>
+#include <string.h>
+#include <stdlib.h>
+//#include <android/legacy_stdlib_inlines.h>
 #include "lame.h"
 #include "machine.h"
 #include "encoder.h"

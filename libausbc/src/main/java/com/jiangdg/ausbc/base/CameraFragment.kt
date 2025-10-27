@@ -173,41 +173,52 @@ abstract class CameraFragment : BaseFragment(), ICameraStateCallBack {
     protected fun getDeviceList() = mCameraClient?.getDeviceList()
 
     private fun handleTextureView(textureView: TextureView) {
+        // 1. Set the correct listener interface
         textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+
+            // 2. Implement the required abstract method for TextureView
             override fun onSurfaceTextureAvailable(
-                surface: SurfaceTexture?,
+                surface: android.graphics.SurfaceTexture,
                 width: Int,
                 height: Int
             ) {
+                // Analogous to surfaceCreated()
                 registerMultiCamera()
+                surfaceSizeChanged(width, height)
             }
 
+            // 3. Implement the method analogous to surfaceChanged()
             override fun onSurfaceTextureSizeChanged(
-                surface: SurfaceTexture?,
+                surface: android.graphics.SurfaceTexture,
                 width: Int,
                 height: Int
             ) {
                 surfaceSizeChanged(width, height)
             }
 
-            override fun onSurfaceTextureDestroyed(surface: SurfaceTexture?): Boolean {
+            // 4. Implement the method analogous to surfaceDestroyed()
+            override fun onSurfaceTextureDestroyed(surface: android.graphics.SurfaceTexture): Boolean {
                 unRegisterMultiCamera()
-                return false
+                // Return true to indicate ownership of the SurfaceTexture has been released
+                return true
             }
 
-            override fun onSurfaceTextureUpdated(surface: SurfaceTexture?) {
+            // 5. Implement the remaining required method
+            override fun onSurfaceTextureUpdated(surface: android.graphics.SurfaceTexture) {
+                // Called every time the SurfaceTexture is updated. Usually ignored for camera.
             }
         }
     }
 
     private fun handleSurfaceView(surfaceView: SurfaceView) {
         surfaceView.holder.addCallback(object : SurfaceHolder.Callback {
-            override fun surfaceCreated(holder: SurfaceHolder?) {
+            override fun surfaceCreated(holder: SurfaceHolder) {
+                // holder is now guaranteed to be non-null
                 registerMultiCamera()
             }
 
             override fun surfaceChanged(
-                holder: SurfaceHolder?,
+                holder: SurfaceHolder, // Changed from SurfaceHolder?
                 format: Int,
                 width: Int,
                 height: Int
@@ -215,7 +226,7 @@ abstract class CameraFragment : BaseFragment(), ICameraStateCallBack {
                 surfaceSizeChanged(width, height)
             }
 
-            override fun surfaceDestroyed(holder: SurfaceHolder?) {
+            override fun surfaceDestroyed(holder: SurfaceHolder) { // Changed from SurfaceHolder?
                 unRegisterMultiCamera()
             }
         })

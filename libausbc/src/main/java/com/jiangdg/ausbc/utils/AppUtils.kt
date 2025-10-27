@@ -58,11 +58,17 @@ object AppUtils {
         val packageManager: PackageManager = ctx.packageManager
         try {
             val packageInfo: PackageInfo = packageManager.getPackageInfo(ctx.packageName, 0)
-            val labelRes: Int = packageInfo.applicationInfo.labelRes
-            return ctx.getString(labelRes)
+
+            // Use 'let' to safely execute code only if applicationInfo is NOT null
+            packageInfo.applicationInfo?.let { applicationInfo ->
+                val labelRes: Int = applicationInfo.labelRes
+                return ctx.getString(labelRes)
+            }
+
         } catch (e: PackageManager.NameNotFoundException) {
             e.printStackTrace()
         }
+        // Returns null if the try block fails or if applicationInfo is null
         return null
     }
 

@@ -135,7 +135,7 @@ class PreviewImageView: AppCompatImageView {
     }
 
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
-    override fun onDraw(canvas: Canvas?) {
+    override fun onDraw(canvas: Canvas) {
         try {
             canvas?.saveLayer(mSrcRectF, null)
             // 缩小画布
@@ -270,9 +270,12 @@ class PreviewImageView: AppCompatImageView {
         val scaleX = PropertyValuesHolder.ofFloat("scaleX", 1.0f, 1.2f, 1.0f)
         val scaleY = PropertyValuesHolder.ofFloat("scaleY", 1.0f, 1.2f, 1.0f)
         val progress = PropertyValuesHolder.ofFloat("progress", getProgress(), 1.0f)
-        mBreathAnimation = ObjectAnimator.ofPropertyValuesHolder(this,  scaleX,  scaleY, progress).apply {
+
+        mBreathAnimation = ObjectAnimator.ofPropertyValuesHolder(this, scaleX, scaleY, progress).apply {
             addListener(object :AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: Animator?) {
+
+                // FIX: Changed 'animation: Animator?' to 'animation: Animator'
+                override fun onAnimationEnd(animation: Animator) {
                     super.onAnimationEnd(animation)
                     isNewImageLoading = false
                     setProgress(0.0f)
