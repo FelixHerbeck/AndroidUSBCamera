@@ -1,0 +1,9 @@
+[submodule "libuvc"]
+	path = libuvc
+	url = https://github.com/FelixHerbeck/libuvc.git
+[submodule "libnative"]
+	path = libnative
+	url = https://github.com/FelixHerbeck/libnative.git
+[submodule "libausbc"]
+	path = libausbc
+	url = https://github.com/FelixHerbeck/libausbc.git
